@@ -3,7 +3,7 @@
         x:Class="BikeApp.ProductsWindow"
         xmlns:local="clr-namespace:BikeApp"
         Title="Товары"
-        Width="1100" Height="600"
+        Width="1200" Height="600"
         Background="White"
         FontFamily="Arial"
         Icon="avares://BikeApp/Assets/icon.ico">

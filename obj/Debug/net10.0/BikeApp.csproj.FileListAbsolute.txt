@@ -104,3 +104,4 @@
 /home/stud/Рабочий стол/Demo/BikeApp/obj/Debug/net10.0/BikeApp.pdb
 /home/stud/Рабочий стол/Demo/BikeApp/obj/Debug/net10.0/BikeApp.genruntimeconfig.cache
 /home/stud/Рабочий стол/Demo/BikeApp/obj/Debug/net10.0/ref/BikeApp.dll
+/home/stud/Рабочий стол/Demo/BikeApp/obj/Debug/net10.0/BikeApp.sourcelink.json

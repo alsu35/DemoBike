@@ -1,0 +1,58 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BikeApp.AddEditProductWindow"
+        Title="Товар"
+        Width="400" Height="600"
+        Background="White"
+        FontFamily="Arial"
+        Icon="avares://BikeApp/Assets/icon.ico">
+    
+    <ScrollViewer>
+        <StackPanel Margin="20" Spacing="10">
+            <TextBlock Name="TitleText" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+            
+            <TextBlock Name="IdTextBlock" IsVisible="False"/>
+            
+            <TextBlock Text="Артикул"/>
+            <TextBox Name="ArticleTextBox"/>
+            
+            <TextBlock Text="Наименование"/>
+            <TextBox Name="NameTextBox"/>
+            
+            <TextBlock Text="Категория"/>
+            <ComboBox Name="CategoryComboBox"/>
+            
+            <TextBlock Text="Описание"/>
+            <TextBox Name="DescriptionTextBox"/>
+            
+            <TextBlock Text="Производитель"/>
+            <TextBox Name="ManufacturerTextBox"/>
+            
+            <TextBlock Text="Поставщик"/>
+            <ComboBox Name="SupplierComboBox"/>
+            
+            <TextBlock Text="Цена"/>
+            <TextBox Name="PriceTextBox"/>
+            
+            <TextBlock Text="Ед. измерения"/>
+            <TextBox Name="UnitTextBox"/>
+            
+            <TextBlock Text="Количество на складе"/>
+            <TextBox Name="StockTextBox"/>
+            
+            <TextBlock Text="Действующая скидка (%)"/>
+            <TextBox Name="DiscountTextBox"/>
+            
+            <TextBlock Text="Фото (выберите файл)"/>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBox Name="ImageTextBox" Width="200" IsReadOnly="True"/>
+                <Button Content="Обзор..." Click="BrowseImage_Click" Background="#6A5ACD" Foreground="White"/>
+            </StackPanel>
+            
+            <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center" Margin="0,15,0,0">
+                <Button Content="Сохранить" Click="Save_Click" Background="#4B0082" Foreground="White"/>
+                <Button Content="Отмена" Click="Cancel_Click" Background="White"/>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

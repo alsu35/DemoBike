@@ -1,0 +1,57 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BikeApp.OrdersWindow"
+        xmlns:local="clr-namespace:BikeApp"
+        Title="Заказы"
+        Width="900" Height="500"
+        Background="White"
+        FontFamily="Arial"
+        Icon="avares://BikeApp/Assets/icon.ico">
+    
+    <DockPanel>
+        <Border Background="#6A5ACD" Padding="10" DockPanel.Dock="Top">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="Заказы" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" Foreground="White"/>
+                <TextBox Name="SearchBox" Width="150" TextChanged="SearchBox_TextChanged"/>
+                <ComboBox Name="StatusFilter" Width="150" SelectionChanged="StatusFilter_SelectionChanged">
+                    <ComboBoxItem Content="Все" Tag=""/>
+                    <ComboBoxItem Content="Новый" Tag="Новый"/>
+                    <ComboBoxItem Content="Завершен" Tag="Завершен"/>
+                </ComboBox>
+                <Button Name="AddOrderBtn" Content="Добавить заказ" IsVisible="False" Click="AddOrder_Click" Background="#4B0082" Foreground="White"/>
+                <Button Content="Назад" Click="Back_Click" Background="White"/>
+            </StackPanel>
+        </Border>
+        
+        <ScrollViewer>
+            <ListBox Name="OrdersList">
+                <ListBox.ItemTemplate>
+                    <DataTemplate DataType="local:Order">
+                        <Border Padding="10" Margin="5" Background="White">
+                            <Grid ColumnDefinitions="*,150,Auto">
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="{Binding Article, StringFormat='Артикул заказа: {0}'}" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding Status, StringFormat='Статус заказа: {0}'}"/>
+                                    <TextBlock Text="{Binding ClientName, StringFormat='Клиент: {0}'}"/>
+                                    <TextBlock Text="{Binding PickupPoint.Address, StringFormat='Адрес ПВЗ: {0}'}"/>
+                                    <TextBlock Text="{Binding OrderDateString, StringFormat='Дата заказа: {0}'}"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding DeliveryDateString, StringFormat='Доставка: {0}'}" FontWeight="Bold"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="5" Margin="5,0">
+                                    <Button Content="Ред." Tag="{Binding Id}" Click="EditOrder_Click" 
+                                            Background="#4B0082" Foreground="White"
+                                            IsVisible="{Binding $parent[local:OrdersWindow].IsAdmin}"/>
+                                    <Button Content="Удал." Tag="{Binding Id}" Click="DeleteOrder_Click" 
+                                            Background="White"
+                                            IsVisible="{Binding $parent[local:OrdersWindow].IsAdmin}"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

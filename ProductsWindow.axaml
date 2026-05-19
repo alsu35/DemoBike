@@ -1,0 +1,98 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BikeApp.ProductsWindow"
+        xmlns:local="clr-namespace:BikeApp"
+        Title="Товары"
+        Width="1100" Height="600"
+        Background="White"
+        FontFamily="Arial"
+        Icon="avares://BikeApp/Assets/icon.ico">
+
+    <DockPanel>
+        <Border Background="#6A5ACD" Padding="10" DockPanel.Dock="Top">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Name="RoleText" FontSize="14" VerticalAlignment="Center" Foreground="White"/>
+                
+                <TextBox Name="SearchBox" Width="200" IsVisible="False" TextChanged="SearchBox_TextChanged"/>
+
+                <ComboBox Name="DiscountFilter" Width="150" IsVisible="False" SelectionChanged="DiscountFilter_SelectionChanged">
+                    <ComboBoxItem Content="Все диапазоны" Tag=""/>
+                    <ComboBoxItem Content="0-11,99%" Tag="0-11"/>
+                    <ComboBoxItem Content="12-18,99%" Tag="12-18"/>
+                    <ComboBoxItem Content="19% и более" Tag="19+"/>
+                </ComboBox>
+                
+                <ComboBox Name="SortCombo" Width="200" IsVisible="False" SelectionChanged="SortCombo_SelectionChanged">
+                    <ComboBoxItem Content="Цена по возрастанию" Tag="price_asc"/>
+                    <ComboBoxItem Content="Цена по убыванию" Tag="price_desc"/>
+                    <ComboBoxItem Content="Кол-во по возрастанию" Tag="stock_asc"/>
+                    <ComboBoxItem Content="Кол-во по убыванию" Tag="stock_desc"/>
+                    <ComboBoxItem Content="Скидка по возрастанию" Tag="discount_asc"/>
+                    <ComboBoxItem Content="Скидка по убыванию" Tag="discount_desc"/>
+                </ComboBox>
+                
+                <Button Name="AddProductBtn" Content="Добавить товар" IsVisible="False" 
+                        Click="AddProduct_Click" Background="#4B0082" Foreground="White"/>
+                <Button Name="OrdersBtn" Content="Заказы" IsVisible="False" 
+                        Click="Orders_Click" Background="#4B0082" Foreground="White"/>
+                <Button Content="Выход" Click="Logout_Click" Background="White"/>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer>
+            <ListBox Name="ProductsList">
+                <ListBox.ItemTemplate>
+                    <DataTemplate DataType="local:Product">
+                        <Border Padding="10" Margin="5">
+                            <Border.Background>
+                                <Binding Path="Stock" Converter="{StaticResource StockToBgConverter}"/>
+                            </Border.Background>
+                            <Grid ColumnDefinitions="100,*,120">
+                                
+                                <Image Grid.Column="0" 
+                                    Source="{Binding Image, Converter={StaticResource ImageFallbackConverter}}" 
+                                    Width="80" Height="80" Stretch="UniformToFill"
+                                    VerticalAlignment="Center"/>
+                                
+                                <StackPanel Grid.Column="1" Margin="10,0" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="14" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding Category}" FontSize="12"/>
+                                    <TextBlock Text="{Binding Description}" FontSize="11" TextWrapping="Wrap" MaxHeight="40"/>
+                                    <TextBlock Text="{Binding Manufacturer, StringFormat='Производитель: {0}'}" FontSize="11"/>
+                                    <TextBlock Text="{Binding Supplier, StringFormat='Поставщик: {0}'}" FontSize="11"/>
+                                    
+                                    
+                                    <TextBlock Text="{Binding Price, StringFormat='Цена: {0} ₽'}" FontSize="13" Margin="0,5,0,0"
+                                               TextDecorations="{Binding Discount, Converter={StaticResource HasDiscountConverter}}"
+                                               Foreground="Red"
+                                               IsVisible="{Binding Discount, Converter={StaticResource OldPriceVisibilityConverter}}"/>
+                                    
+                                    <TextBlock Text="{Binding Converter={StaticResource PriceWithDiscountConverter}, StringFormat='Цена: {0} ₽'}" FontSize="13" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding Unit, StringFormat='Ед. изм.: {0}'}" FontSize="11"/>
+                                    <TextBlock Text="{Binding Stock, StringFormat='На складе: {0} шт.'}" FontSize="11"/>
+
+                                </StackPanel>
+                                
+                                <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                    <Border Background="{Binding Discount, Converter={StaticResource DiscountToBgConverter}}" Padding="5" CornerRadius="3">
+                                        <TextBlock Text="{Binding Discount, StringFormat='Скидка {0}%'}" FontSize="13" FontWeight="Bold" Foreground="White"/>
+                                    </Border>
+                                    <StackPanel Orientation="Horizontal" Spacing="5" Margin="0,5,0,0">
+                                        <Button Name="EditBtn" Content="Ред." 
+                                            Click="EditProduct_Click" Tag="{Binding Id}" 
+                                            Background="#4B0082" Foreground="White" Padding="4,2" FontSize="10"
+                                            IsVisible="{Binding $parent[local:ProductsWindow].IsAdmin}"/>
+                                        <Button Name="DeleteBtn" Content="Удал." 
+                                            Click="DeleteProduct_Click" Tag="{Binding Id}" 
+                                            Background="White" Padding="4,2" FontSize="10"
+                                            IsVisible="{Binding $parent[local:ProductsWindow].IsAdmin}"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

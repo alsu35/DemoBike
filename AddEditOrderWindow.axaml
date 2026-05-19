@@ -1,0 +1,44 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BikeApp.AddEditOrderWindow"
+        Title="Заказ"
+        Width="400" Height="500"
+        Background="White"
+        FontFamily="Arial"
+        Icon="avares://BikeApp/Assets/icon.ico">
+    
+    <ScrollViewer>
+        <StackPanel Margin="20" Spacing="10">
+            <TextBlock Name="TitleText" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+
+            <TextBlock Text="Номер заказа"/>
+            <TextBox Name="OrderNumberTextBox"/> 
+            
+            <TextBlock Text="Артикул"/>
+            <TextBox Name="ArticleTextBox"/>
+            
+            <TextBlock Text="Статус заказа"/>
+            <ComboBox Name="StatusComboBox">
+                <ComboBoxItem Content="Новый"/>
+                <ComboBoxItem Content="Завершен"/>
+            </ComboBox>
+            
+            <TextBlock Text="Пункт выдачи"/>
+            <ComboBox Name="PickupPointComboBox"/>
+            
+            <TextBlock Text="Клиент"/>
+            <ComboBox Name="ClientComboBox"/>
+            
+            <TextBlock Text="Дата заказа (ГГГГ-ММ-ДД)"/>
+            <TextBox Name="OrderDateTextBox"/>
+            
+            <TextBlock Text="Дата выдачи (ГГГГ-ММ-ДД)"/>
+            <TextBox Name="DeliveryDateTextBox"/>
+            
+            <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center" Margin="0,15,0,0">
+                <Button Content="Сохранить" Click="Save_Click" Background="#4B0082" Foreground="White"/>
+                <Button Content="Отмена" Click="Cancel_Click" Background="White"/>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

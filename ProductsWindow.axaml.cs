@@ -26,6 +26,7 @@ public partial class ProductsWindow : Window
         SetupRole();
     }
 
+    // Вывод всех товаров
     private void LoadProducts()
     {
         var products = _context.Products.ToList();
@@ -37,6 +38,7 @@ public partial class ProductsWindow : Window
         ProductsList.ItemsSource = products;
     }
 
+    // Определение ролей
     private void SetupRole()
     {
         if (_user == null)
@@ -64,10 +66,12 @@ public partial class ProductsWindow : Window
         this.DataContext = this;
     }
 
+    // Применение фильтров
     private void ApplyFilters()
     {
         var query = _context.Products.AsQueryable();
 
+        // если непустое поле, то проверяем по полям
         if (!string.IsNullOrEmpty(SearchBox.Text))
         {
             var search = SearchBox.Text.ToLower();
@@ -117,6 +121,7 @@ public partial class ProductsWindow : Window
     private void DiscountFilter_SelectionChanged(object? sender, SelectionChangedEventArgs e) => ApplyFilters();
     private void SortCombo_SelectionChanged(object? sender, SelectionChangedEventArgs e) => ApplyFilters();
 
+    // Добавление товара при нажатии на кнопку Добавить товар
     private void AddProduct_Click(object? sender, RoutedEventArgs e)
     {
         if (_editWindow != null) return;
@@ -125,6 +130,7 @@ public partial class ProductsWindow : Window
         _editWindow.ShowDialog(this);
     }
 
+    // Редактирование товара при нажатии на кнопку Ред.
     private void EditProduct_Click(object? sender, RoutedEventArgs e)
     {
         if (_editWindow != null) return;
@@ -140,6 +146,7 @@ public partial class ProductsWindow : Window
         }
     }
 
+    // Редактирование товара при нажатии на кнопку Удал.
     private void DeleteProduct_Click(object? sender, RoutedEventArgs e)
     {
         if (sender is Button btn && btn.Tag is int id)
@@ -165,12 +172,14 @@ public partial class ProductsWindow : Window
         }
     }
 
+    // Переход на окно Заказа
     private void Orders_Click(object? sender, RoutedEventArgs e)
     {
         new OrdersWindow(_user).Show();
         Close();
     }
 
+    // Выход с приложения
     private void Logout_Click(object? sender, RoutedEventArgs e)
     {
         new MainWindow().Show();

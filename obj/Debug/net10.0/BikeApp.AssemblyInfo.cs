@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BikeApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b926c743db9bbeee9e84be01837e2e0b6fdca597")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+03312f12dfaed1c8e1af7c6c6bcc5c6181b14d47")]
 [assembly: System.Reflection.AssemblyProductAttribute("BikeApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BikeApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

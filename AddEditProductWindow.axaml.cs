@@ -50,7 +50,7 @@ public partial class AddEditProductWindow : Window
             TitleText.Text = "Добавление товара";
         }
     }
-
+    // Фильтрация  по категории и поставщик
     private void LoadComboBoxes()
     {
         var categories = _context.Products
@@ -67,7 +67,7 @@ public partial class AddEditProductWindow : Window
             .ToList();
         SupplierComboBox.ItemsSource = suppliers;
     }
-
+    // Выбор изображения из файла
     private async void BrowseImage_Click(object? sender, RoutedEventArgs e)
     {
         var topLevel = TopLevel.GetTopLevel(this);
@@ -85,6 +85,7 @@ public partial class AddEditProductWindow : Window
         }
     }
 
+    // Сохранение изображения
     private void SaveImage()
     {
         if (!string.IsNullOrEmpty(_selectedImagePath) && !string.IsNullOrEmpty(ImageTextBox.Text))
@@ -106,7 +107,7 @@ public partial class AddEditProductWindow : Window
             _oldImageName = ImageTextBox.Text;
         }
     }
-
+    // Сохранение формы заказов
     private async void Save_Click(object? sender, RoutedEventArgs e)
     {
         if (string.IsNullOrWhiteSpace(ArticleTextBox.Text))
@@ -162,7 +163,7 @@ public partial class AddEditProductWindow : Window
         _context.SaveChanges();
         Close();
     }
-
+    // Отмена и закрытие формы
     private void Cancel_Click(object? sender, RoutedEventArgs e)
     {
         Close();

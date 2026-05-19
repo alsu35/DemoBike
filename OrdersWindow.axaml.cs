@@ -23,6 +23,7 @@ public partial class OrdersWindow : Window
         SetupRole();
     }
 
+    // Загрузка заказов
     private void LoadOrders()
     {
         var orders = _context.Orders
@@ -39,6 +40,7 @@ public partial class OrdersWindow : Window
         OrdersList.ItemsSource = orders;
     }
 
+    // Определение ролей
     private void SetupRole()
     {
         if (_user?.Role == "Администратор")
@@ -48,7 +50,9 @@ public partial class OrdersWindow : Window
         this.DataContext = this;
     }
 
+    // Поиск по тексту
     private void SearchBox_TextChanged(object? sender, TextChangedEventArgs e) => ApplyFilters();
+    // Фильтр по спискам
     private void StatusFilter_SelectionChanged(object? sender, SelectionChangedEventArgs e) => ApplyFilters();
 
     // Применение фильтров

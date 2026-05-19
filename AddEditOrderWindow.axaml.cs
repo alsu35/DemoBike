@@ -57,11 +57,13 @@ public partial class AddEditOrderWindow : Window
         }
     }
 
+    // Вывод списка пунктов выдачи
     private void LoadPickupPoints()
     {
         PickupPointComboBox.ItemsSource = _context.PickupPoints.ToList();
     }
 
+    // Вывод списка клиентов
     private void LoadClients()
     {
         ClientComboBox.ItemsSource = _context.Accounts
@@ -69,6 +71,7 @@ public partial class AddEditOrderWindow : Window
             .ToList();
     }
 
+    // Сохранение формы заказов
     private void Save_Click(object? sender, RoutedEventArgs e)
     {
         Order order;
@@ -110,6 +113,7 @@ public partial class AddEditOrderWindow : Window
         _context.SaveChanges();
         Close();
     }
+    // Отмена и закрытие формы
     private void Cancel_Click(object? sender, RoutedEventArgs e)
     {
         Close();

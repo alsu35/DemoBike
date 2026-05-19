@@ -35,13 +35,14 @@ public partial class AddEditOrderWindow : Window
                     break;
                 }
             }
-            
+            // Поиск пункта выдачи по id в PickupPoints
             if (_order.PickupPointId.HasValue)
             {
                 var point = _context.PickupPoints.Find(_order.PickupPointId.Value);
                 if (point != null) PickupPointComboBox.SelectedItem = point;
             }
 
+            // Поиск клиента по id в Accounts
             if (_order.ClientId.HasValue)
             {
                 var client = _context.Accounts.Find(_order.ClientId.Value);

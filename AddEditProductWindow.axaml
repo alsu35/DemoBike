@@ -48,7 +48,7 @@
                 <TextBox Name="ImageTextBox" Width="200" IsReadOnly="True"/>
                 <Button Content="Обзор..." Click="BrowseImage_Click" Background="#6A5ACD" Foreground="White"/>
             </StackPanel>
-            
+            <TextBlock Name="ErrorText" Foreground="Red" FontSize="12" TextWrapping="Wrap" HorizontalAlignment="Center"/>
             <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center" Margin="0,15,0,0">
                 <Button Content="Сохранить" Click="Save_Click" Background="#4B0082" Foreground="White"/>
                 <Button Content="Отмена" Click="Cancel_Click" Background="White"/>

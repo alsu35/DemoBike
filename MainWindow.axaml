@@ -19,5 +19,6 @@
         
         <Button Content="Войти" Click="LoginButton_Click" Background="#4B0082" Foreground="White" Padding="8" Margin="0,10,0,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
         <Button Content="Войти как гость" Click="GuestButton_Click" Background="#6A5ACD" Foreground="White" Padding="8" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+        <TextBlock Name="RoleText" Foreground="Red" HorizontalAlignment="Center"/>
     </StackPanel>
 </Window>

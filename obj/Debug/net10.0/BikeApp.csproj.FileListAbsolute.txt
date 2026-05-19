@@ -105,3 +105,6 @@
 /home/stud/Рабочий стол/Demo/BikeApp/obj/Debug/net10.0/BikeApp.genruntimeconfig.cache
 /home/stud/Рабочий стол/Demo/BikeApp/obj/Debug/net10.0/ref/BikeApp.dll
 /home/stud/Рабочий стол/Demo/BikeApp/obj/Debug/net10.0/BikeApp.sourcelink.json
+/home/stud/Рабочий стол/Demo/BikeApp/bin/Debug/net10.0/ColorTextBlock.Avalonia.dll
+/home/stud/Рабочий стол/Demo/BikeApp/bin/Debug/net10.0/Markdown.Avalonia.dll
+/home/stud/Рабочий стол/Demo/BikeApp/bin/Debug/net10.0/System.Reactive.dll

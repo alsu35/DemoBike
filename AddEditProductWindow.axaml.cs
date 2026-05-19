@@ -108,32 +108,33 @@ public partial class AddEditProductWindow : Window
         }
     }
     // Сохранение формы заказов
-    private async void Save_Click(object? sender, RoutedEventArgs e)
+    private void Save_Click(object? sender, RoutedEventArgs e)
     {
         if (string.IsNullOrWhiteSpace(ArticleTextBox.Text))
         {
-            await MessageBoxManager.GetMessageBoxStandard("Ошибка", "Артикул обязателен для заполнения", ButtonEnum.Ok).ShowWindowDialogAsync(this);
+            ErrorText.Text = "Артикул обязателен для заполнения";
             return;
         }
 
         if (string.IsNullOrWhiteSpace(NameTextBox.Text))
         {
-            await MessageBoxManager.GetMessageBoxStandard("Ошибка", "Наименование обязательно для заполнения", ButtonEnum.Ok).ShowWindowDialogAsync(this);
+            ErrorText.Text = "Наименование обязательно для заполнения";
             return;
         }
 
         if (!decimal.TryParse(PriceTextBox.Text, out var price) || price < 0)
         {
-            await MessageBoxManager.GetMessageBoxStandard("Ошибка", "Цена не может быть отрицательной", ButtonEnum.Ok).ShowWindowDialogAsync(this);
+            ErrorText.Text = "Цена не может быть отрицательной";
             return;
         }
 
         if (!int.TryParse(StockTextBox.Text, out var stock) || stock < 0)
         {
-            await MessageBoxManager.GetMessageBoxStandard("Ошибка", "Количество не может быть отрицательным", ButtonEnum.Ok).ShowWindowDialogAsync(this);
+            ErrorText.Text = "Количество не может быть отрицательным";
             return;
         }
 
+        ErrorText.Text = "";
         SaveImage();
 
         Product product;
